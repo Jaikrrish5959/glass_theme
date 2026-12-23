@@ -1,0 +1,4 @@
+*.before-*
+__pycache__/
+*.jpg
+*.png

@@ -1,0 +1,5 @@
+{
+  "KPackageStructure": "Plasma/LookAndFeel",
+  "KPlugin": { "Id": "local.wallsplash", "Name": "Wallpaper only", "Version": "1.0" },
+  "X-Plasma-APIVersion": "2"
+}

@@ -1,0 +1,6 @@
+{
+  "KPackageStructure": "KWin/Script",
+  "KPlugin": { "Id": "topbar-push", "Name": "Top bar pushes windows", "Version": "1.0" },
+  "X-Plasma-API": "javascript",
+  "X-Plasma-MainScript": "code/main.js"
+}

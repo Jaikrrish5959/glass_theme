@@ -1,0 +1,9 @@
+[Unit]
+Description=Watch for wallpaper changes
+
+[Path]
+PathChanged=%h/.config/plasma-org.kde.plasma.desktop-appletsrc
+PathChanged=%h/.config/kscreenlockerrc
+
+[Install]
+WantedBy=default.target

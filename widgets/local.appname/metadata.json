@@ -1,0 +1,5 @@
+{
+  "KPackageStructure": "Plasma/Applet",
+  "KPlugin": { "Id": "local.appname", "Name": "Active App Name", "Icon": "system-shutdown-symbolic", "Version": "1.0" },
+  "X-Plasma-API-Minimum-Version": "6.0"
+}

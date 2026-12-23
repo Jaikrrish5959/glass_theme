@@ -1,0 +1,6 @@
+[Unit]
+Description=Sync the chosen wallpaper to lock, splash and login screens
+
+[Service]
+Type=oneshot
+ExecStart=/usr/bin/python3 -I %h/.local/share/wallsync/sync.py
