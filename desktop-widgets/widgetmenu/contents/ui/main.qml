@@ -14,8 +14,11 @@ PlasmoidItem {
     readonly property var known: [
         { type: "local.glassclock", name: "Clock", geo: [48, 64, 336, 176] },
         { type: "local.glassstats", name: "System", geo: [48, 256, 336, 224] },
-        { type: "local.glassmedia", name: "Music Player", geo: [48, 496, 336, 112] },
-        { type: "local.glasstodo", name: "To-Do List", geo: [1536, 64, 336, 320] }
+        { type: "local.glassmedia", name: "Music Player", geo: [48, 496, 336, 176] },
+        { type: "local.glasstodo", name: "To-Do List", geo: [1536, 64, 336, 320] },
+        { type: "local.aquarium", name: "Laptop Aquarium", geo: [1536, 760, 320, 320] },
+        { type: "local.pixelviz", name: "Pixel Visualizer", geo: [704, 800, 336, 224] },
+        { type: "local.liquidhub", name: "Clock and Weather", geo: [1184, 64, 336, 240] }
     ]
     property var present: []
 

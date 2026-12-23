@@ -9,7 +9,7 @@ PlasmoidItem {
     fullRepresentation: GlassCard {
         id: card
         property date now: new Date()
-        Layout.minimumWidth: 240; Layout.minimumHeight: 120
+        Layout.minimumWidth: 200; Layout.minimumHeight: 100
         Timer { interval: 1000; running: true; repeat: true; onTriggered: card.now = new Date() }
         Column {
             anchors.centerIn: parent

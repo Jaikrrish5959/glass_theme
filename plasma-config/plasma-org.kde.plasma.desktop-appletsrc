@@ -5,8 +5,8 @@ RightButton;NoModifier=org.kde.contextmenu
 RightButton;NoModifier=org.kde.contextmenu
 
 [Containments][1]
-ItemGeometries-1920x1200=Applet-167:48,112,336,288,0;Applet-161:800,112,336,176,0;Applet-164:48,448,336,224,0;Applet-168:48,752,336,112,0;
-ItemGeometriesHorizontal=Applet-167:48,112,336,288,0;Applet-161:800,112,336,176,0;Applet-164:48,448,336,224,0;Applet-168:48,752,336,112,0;
+ItemGeometries-1920x1200=Applet-167:48,112,336,240,0;Applet-164:48,480,336,176,0;Applet-184:48,800,288,240,0;Applet-161:800,864,336,176,0;Applet-174:1536,112,336,176,0;Applet-173:1536,384,336,272,0;
+ItemGeometriesHorizontal=Applet-167:48,112,336,240,0;Applet-164:48,480,336,176,0;Applet-184:48,800,288,240,0;Applet-161:800,864,336,176,0;Applet-174:1536,112,336,176,0;Applet-173:1536,384,336,272,0;
 activityId=11c5509b-2ecd-4445-95d4-f53cedf6ed4a
 formfactor=0
 immutability=1
@@ -27,18 +27,32 @@ plugin=local.glassstats
 immutability=1
 plugin=local.glasstodo
 
-[Containments][1][Applets][168]
+[Containments][1][Applets][173]
+immutability=1
+plugin=local.pixelviz
+
+[Containments][1][Applets][174]
 immutability=1
 plugin=local.glassmedia
+
+[Containments][1][Applets][184]
+immutability=1
+plugin=local.liquidhub
 
 [Containments][1][ConfigDialog]
 DialogHeight=630
 DialogWidth=810
 
+[Containments][1][General]
+changedPositions={}
+lastResolution=1920x1200
+positions={"1920x1200":["1","17"]}
+sortMode=-1
+
 [Containments][1][GlassWidgetPositions]
 local.appname=168 963 64 49
 local.glassclock=48 92 336 176
-local.glassmedia=48 748 336 112
+local.glassmedia=48 588 336 176
 local.glassstats=48 300 336 224
 org.kde.plasma.brightness=56 899 320 193
 
@@ -95,7 +109,7 @@ immutability=1
 plugin=local.logomenu
 
 [Containments][135][Applets][136][Configuration]
-popupHeight=375
+popupHeight=141
 popupWidth=525
 
 [Containments][135][Applets][137]
@@ -115,7 +129,7 @@ immutability=1
 plugin=local.widgetmenu
 
 [Containments][135][Applets][140][Configuration]
-popupHeight=201
+popupHeight=315
 popupWidth=288
 
 [Containments][135][Applets][141]

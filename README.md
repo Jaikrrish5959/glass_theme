@@ -9,7 +9,8 @@ macOS-style desktop with frosted-glass lock and login screens.
 | `splash/` | Animated splash using your wallpaper |
 | `kwin/` | Top bar that slides in and pushes windows down |
 | `widgets/` | Arch logo power menu and active app name |
-| `desktop-widgets/` | Glass clock, system monitor, music player with cover art, to-do list, and a top bar on/off menu |
+| `desktop-widgets/` | Liquid Glass clock, clock and weather, system monitor, music player, to-do list, pixel visualizer, laptop aquarium, and a top bar on/off menu |
+| `glass-shader/` | Source of the Liquid Glass shader the widgets use |
 | `wallpaper-sync/` | Keeps desktop, lock, splash and login wallpapers the same |
 | `terminal/` | Transparent Konsole and kitty settings |
 | `plasma-config/` | Snapshot of the Plasma settings, for reference |
@@ -32,6 +33,14 @@ Wallpapers are not included.
    - Widgets: add "Logo Menu", "Active App Name" and "Desktop Widgets" to a top panel
    - Desktop widgets: turn them on from the "Desktop Widgets" button, then
      `systemctl --user restart plasma-plasmashell` if they do not appear
+
+Extras:
+- Music player: cover art and colours, seek and volume lines, optional poppable screen bubbles.
+- Pixel visualizer: reads the speaker output (not the microphone) with `parec` and Python.
+- Weather: press City and type one; it uses Open-Meteo.
+- Resize any widget by dragging its edges or corners.
+- After editing `glass-shader/glass.frag`, rebuild with `/usr/lib/qt6/bin/qsb --qt6 -o glass.frag.qsb glass.frag`
+  (package `qt6-shadertools`) and copy the result into each widget's `contents/ui/`.
 
 Desktop widgets drag with the mouse and snap into line. Hover one and click the
 diamond button to change its shape. The to-do list is saved in `~/.config/glass-todo.ini`.

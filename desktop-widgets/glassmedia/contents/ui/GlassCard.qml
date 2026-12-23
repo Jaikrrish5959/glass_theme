@@ -1,11 +1,13 @@
 import QtCore
 import QtQuick
+import QtQuick.Layouts
 
 // Clear glossy pane: faint fill, bright rim and a diagonal shine.
 Rectangle {
     id: card_
     color: "transparent"
-    property color tint: "#1affffff"
+    property color tint: "#2e0f1219"
+    property bool busy: false
 
     property var shapes: ["rounded", "pill", "leaf", "square"]
     Settings {
@@ -19,33 +21,13 @@ Rectangle {
         saved.sync()
     }
 
-    component Pane: Rectangle {
-        readonly property real round: card_.shape === "square" ? 6 : card_.shape === "soft" ? 52
-            : card_.shape === "pill" || card_.shape === "circle" ? height / 2 : 24
-        readonly property bool leaf: card_.shape === "leaf"
-        topLeftRadius: leaf ? 72 : round
-        bottomRightRadius: leaf ? 72 : round
-        topRightRadius: leaf ? 8 : round
-        bottomLeftRadius: leaf ? 8 : round
-    }
-    Pane {
+    Glass {
         anchors.centerIn: parent
         width: card_.shape === "circle" ? Math.min(card_.width, card_.height) : card_.width
         height: card_.shape === "circle" ? width : card_.height
-        color: card_.tint
-        Behavior on color { ColorAnimation { duration: 500 } }
-        border.width: 1
-        border.color: "#66ffffff"
-        Pane {
-            anchors.fill: parent
-            anchors.margins: 1
-            gradient: Gradient {
-                GradientStop { position: 0.0; color: "#47ffffff" }
-                GradientStop { position: 0.42; color: "#14ffffff" }
-                GradientStop { position: 0.43; color: "#00ffffff" }
-                GradientStop { position: 1.0; color: "#14000000" }
-            }
-        }
+        shape: card_.shape
+        tint: card_.tint
+        pillCap: 44
     }
     HoverHandler { id: over }
     Rectangle {
@@ -55,8 +37,60 @@ Rectangle {
         visible: over.hovered
         color: pick.containsMouse ? "#66ffffff" : "#33000000"
         border.width: 1; border.color: "#66ffffff"
-        Text { anchors.centerIn: parent; text: "◇"; color: "white"; font.pixelSize: 13 }
+        Text { style: Text.Raised; styleColor: "#73000000"; anchors.centerIn: parent; text: "◇"; color: "white"; font.pixelSize: 13 }
         MouseArea { id: pick; anchors.fill: parent; hoverEnabled: true; onClicked: card_.nextShape() }
+    }
+
+    // ---- drag an edge or corner to resize ----
+    property int edges: 0           // how many handles are hovered or held
+    property rect start
+    function resizeStart() {
+        box = findBox()
+        if (!box) return
+        settle.stop()
+        start = Qt.rect(box.x, box.y, box.width, box.height)
+        box.layout.releaseSpace(box)
+        box.z = 10
+    }
+    // sx, sy: which side is held (-1 left/top, 1 right/bottom, 0 neither); dx, dy: mouse travel
+    function resizeMove(sx, sy, dx, dy) {
+        if (!box) return
+        const area = box.parent, snap = v => Math.round(v / 16) * 16
+        const minW = Math.max(120, box.Layout.minimumWidth), minH = Math.max(96, box.Layout.minimumHeight)
+        const right = start.x + start.width, bottom = start.y + start.height
+        if (sx > 0) box.width = Math.max(minW, Math.min(area.width - start.x, snap(start.width + dx)))
+        if (sy > 0) box.height = Math.max(minH, Math.min(area.height - start.y, snap(start.height + dy)))
+        if (sx < 0) { const w = Math.max(minW, Math.min(right, snap(start.width - dx))); box.x = right - w; box.width = w }
+        if (sy < 0) { const h = Math.max(minH, Math.min(bottom, snap(start.height - dy))); box.y = bottom - h; box.height = h }
+    }
+    Repeater {
+        model: [ [-1, 0], [1, 0], [0, -1], [0, 1], [-1, -1], [1, -1], [-1, 1], [1, 1] ]
+        MouseArea {
+            id: edge
+            required property var modelData
+            readonly property int sx: modelData[0]
+            readonly property int sy: modelData[1]
+            readonly property bool corner: sx !== 0 && sy !== 0
+            readonly property bool active: containsMouse || pressed
+            property point at
+            z: corner ? 12 : 11
+            width: corner ? 20 : sx !== 0 ? 10 : card_.width - 40
+            height: corner ? 20 : sy !== 0 ? 10 : card_.height - 40
+            x: sx < 0 ? 0 : sx > 0 ? card_.width - width : 20
+            y: sy < 0 ? 0 : sy > 0 ? card_.height - height : 20
+            hoverEnabled: true
+            preventStealing: true
+            cursorShape: !corner ? (sx !== 0 ? Qt.SizeHorCursor : Qt.SizeVerCursor) : sx === sy ? Qt.SizeFDiagCursor : Qt.SizeBDiagCursor
+            onActiveChanged: card_.edges += active ? 1 : -1
+            onPressed: m => { at = mapToItem(null, m.x, m.y); card_.resizeStart() }
+            onPositionChanged: m => {
+                if (!pressed) return
+                const now = mapToItem(null, m.x, m.y)
+                card_.resizeMove(sx, sy, now.x - at.x, now.y - at.y)
+            }
+            onReleased: if (card_.box) settle.restart()
+            Rectangle { anchors.centerIn: parent; visible: edge.corner && edge.active; width: 8; height: 8; radius: 4; color: "white" }
+        }
     }
 
     // ---- drag to move, snapping into line on release ----
@@ -111,6 +145,7 @@ Rectangle {
     DragHandler {
         id: drag
         target: null
+        enabled: !card_.busy && card_.edges === 0
         onActiveChanged: active ? card_.grab() : card_.drop()
         onCentroidChanged: {
             if (!active || !card_.box) return

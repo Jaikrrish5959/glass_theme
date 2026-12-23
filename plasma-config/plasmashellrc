@@ -14,7 +14,7 @@ thickness=56
 [PlasmaViews][Panel 135]
 floating=0
 panelOpacity=2
-panelVisibility=0
+panelVisibility=1
 shell=org.kde.plasma.desktop
 
 [PlasmaViews][Panel 135][Defaults]

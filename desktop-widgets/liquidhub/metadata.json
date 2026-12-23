@@ -1,0 +1,5 @@
+{
+  "KPackageStructure": "Plasma/Applet",
+  "KPlugin": { "Id": "local.liquidhub", "Name": "Clock and Weather", "Icon": "weather-clear", "Version": "1.0" },
+  "X-Plasma-API-Minimum-Version": "6.0"
+}
