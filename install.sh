@@ -11,6 +11,11 @@ cp -r widgets/local.logomenu widgets/local.appname "$D/plasma/plasmoids/"
 sed -i "s#__HOME__#$HOME#g" "$D/plasma/plasmoids/local.logomenu/contents/ui/main.qml"
 sed 's/#1793d1/#ffffff/Ig' /usr/share/pixmaps/archlinux-logo.svg > "$D/icons/arch-white.svg"
 cp -r splash/local.wallsplash "$D/plasma/look-and-feel/"
+for w in desktop-widgets/*/; do
+    n=local.$(basename "$w")
+    rm -rf "$D/plasma/plasmoids/$n"
+    cp -r "$w" "$D/plasma/plasmoids/$n"
+done
 cp terminal/Glass.colorscheme terminal/Glass.profile "$D/konsole/"
 cp wallpaper-sync/sync.py "$D/wallsync/"
 cp wallpaper-sync/wallsync.path wallpaper-sync/wallsync.service "$HOME/.config/systemd/user/"

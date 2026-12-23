@@ -9,6 +9,7 @@ macOS-style desktop with frosted-glass lock and login screens.
 | `splash/` | Animated splash using your wallpaper |
 | `kwin/` | Top bar that slides in and pushes windows down |
 | `widgets/` | Arch logo power menu and active app name |
+| `desktop-widgets/` | Glass clock, system monitor, music player with cover art, to-do list, and a top bar on/off menu |
 | `wallpaper-sync/` | Keeps desktop, lock, splash and login wallpapers the same |
 | `terminal/` | Transparent Konsole and kitty settings |
 | `plasma-config/` | Snapshot of the Plasma settings, for reference |
@@ -28,7 +29,12 @@ Wallpapers are not included.
    - Wallpaper sync: `systemctl --user enable --now wallsync.path`
    - Splash: System Settings, Splash Screen, "Wallpaper only" (put a `wallpaper.jpg`
      in its `contents/splash/` folder, or let wallpaper sync do it)
-   - Widgets: add "Logo Menu" and "Active App Name" to a top panel
+   - Widgets: add "Logo Menu", "Active App Name" and "Desktop Widgets" to a top panel
+   - Desktop widgets: turn them on from the "Desktop Widgets" button, then
+     `systemctl --user restart plasma-plasmashell` if they do not appear
+
+Desktop widgets drag with the mouse and snap into line. Hover one and click the
+diamond button to change its shape. The to-do list is saved in `~/.config/glass-todo.ini`.
 
 ## Login screen
 

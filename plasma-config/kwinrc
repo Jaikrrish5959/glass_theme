@@ -1,6 +1,9 @@
 [Desktops]
 Id_1=c8584c93-74b1-434e-8da6-31b26d5cc257
-Number=1
+Id_2=e28d1e31-1520-4693-8863-43b9d4a35849
+Id_3=e9c0a13d-1943-4875-8628-2a786dedfc14
+Id_4=bbee88a0-4603-4174-84e2-afbb7e637f4f
+Number=4
 Rows=1
 
 [Effect-blur]
@@ -14,6 +17,10 @@ squashEnabled=false
 topbar-glideEnabled=true
 topbar-pushEnabled=true
 
+[Tiling][bbee88a0-4603-4174-84e2-afbb7e637f4f][8b1d6ef9-d1f7-44a9-9246-a226cf700225]
+padding=4
+tiles={"layoutDirection":"horizontal","tiles":[{"width":0.25},{"width":0.5},{"width":0.25}]}
+
 [Tiling][c8584c93-74b1-434e-8da6-31b26d5cc257][]
 padding=4
 tiles={"layoutDirection":"horizontal","tiles":[{"width":0.25},{"width":0.5},{"width":0.25}]}
@@ -21,6 +28,17 @@ tiles={"layoutDirection":"horizontal","tiles":[{"width":0.25},{"width":0.5},{"wi
 [Tiling][c8584c93-74b1-434e-8da6-31b26d5cc257][8b1d6ef9-d1f7-44a9-9246-a226cf700225]
 padding=4
 tiles={"layoutDirection":"horizontal","tiles":[{"width":0.25},{"width":0.5},{"width":0.25}]}
+
+[Tiling][e28d1e31-1520-4693-8863-43b9d4a35849][8b1d6ef9-d1f7-44a9-9246-a226cf700225]
+padding=4
+tiles={"layoutDirection":"horizontal","tiles":[{"width":0.25},{"width":0.5},{"width":0.25}]}
+
+[Tiling][e9c0a13d-1943-4875-8628-2a786dedfc14][8b1d6ef9-d1f7-44a9-9246-a226cf700225]
+padding=4
+tiles={"layoutDirection":"horizontal","tiles":[{"width":0.25},{"width":0.5},{"width":0.25}]}
+
+[Windows]
+ElectricBorders=2
 
 [Xwayland]
 Scale=1
